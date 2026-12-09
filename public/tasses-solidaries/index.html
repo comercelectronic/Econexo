@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasses Solidàries · Institut de Vic per La Marató de TV3</title>
+<meta name="description" content="Tasses de disseny en català i xocolata desfeta. Tot el que guanyem va a La Marató de TV3. Encarrega-les i recull-les el 16 de desembre al porxo de l'Institut de Vic.">
+<meta property="og:title" content="Tasses Solidàries · Institut de Vic">
+<meta property="og:description" content="Una tassa, una paraula, una causa. 100% dels beneficis per La Marató de TV3.">
+<meta property="og:image" content="img/totes-les-tasses.jpg">
+<meta name="theme-color" content="#c8102e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#c8102e; --red-dark:#9e0c24; --red-soft:#fdecef;
+  --ink:#1d1d1f; --muted:#5f6368; --line:#ececec; --bg:#ffffff; --bg-alt:#faf7f5;
+  --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+html,body{overflow-x:hidden}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:600 1rem Inter,sans-serif;padding:14px 26px;border-radius:999px;text-decoration:none;transition:.2s}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 6px 18px rgba(200,16,46,.28)}
+.btn-red:hover{background:var(--red-dark);transform:translateY(-1px)}
+.btn-ghost{background:#fff;color:var(--red);border:2px solid var(--red)}
+.btn-ghost:hover{background:var(--red-soft)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.eyebrow{display:inline-block;font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+section{padding:90px 0}
+.section-head{text-align:center;max-width:680px;margin:0 auto 50px}
+.section-head h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:14px}
+.section-head p{color:var(--muted);font-size:1.08rem}
+
+/* Top bar + header (model web institucional) */
+.topbar{background:var(--red);color:#fff;font-size:.85rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.topbar strong{font-weight:700}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:44px;height:44px;border-radius:10px;background:var(--red);color:#fff;display:grid;place-items:center;font:800 1.15rem Fraunces,serif}
+.brand-text{line-height:1.15}
+.brand-text b{display:block;font-size:1.02rem}
+.brand-text span{font-size:.78rem;color:var(--muted)}
+nav.main{display:flex;gap:26px;align-items:center}
+nav.main a{text-decoration:none;font-weight:500;font-size:.95rem;color:#333;position:relative}
+nav.main a:hover{color:var(--red)}
+nav.main a:not(.cart-btn)::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--red);transition:.2s}
+nav.main a:not(.cart-btn):hover::after{width:100%}
+.cart-btn{position:relative;background:var(--red);color:#fff!important;padding:10px 18px;border-radius:999px;font-weight:600!important;cursor:pointer;border:0;font:600 .95rem Inter,sans-serif;display:flex;gap:8px;align-items:center}
+.cart-count{background:#fff;color:var(--red);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.78rem;font-weight:700;padding:0 6px}
+.cart-count.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.35)}}
+.menu-toggle{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
+
+/* Hero */
+.hero{padding:60px 0 80px;background:linear-gradient(180deg,#fff 0%,var(--bg-alt) 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--red-soft);color:var(--red);font-weight:600;font-size:.85rem;padding:7px 14px;border-radius:999px;margin-bottom:20px}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4rem);margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.lead{font-size:1.18rem;color:var(--muted);margin-bottom:30px;max-width:520px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.hero-facts{display:flex;gap:30px;flex-wrap:wrap}
+.hero-facts div{font-size:.88rem;color:var(--muted)}
+.hero-facts b{display:block;font:800 1.6rem Fraunces,serif;color:var(--ink)}
+.hero-img{position:relative}
+.hero-img img{border-radius:24px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-badge{position:absolute;left:-18px;bottom:-22px;background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:14px 18px;display:flex;gap:12px;align-items:center;font-size:.88rem}
+.hero-badge .heart{width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:1.2rem}
+.hero-badge b{display:block}
+
+/* Price strip */
+.strip{background:var(--red);color:#fff;padding:26px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center}
+.strip b{display:block;font:800 1.5rem Fraunces,serif}
+.strip span{font-size:.88rem;opacity:.9}
+
+/* Products */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card-img{position:relative;background:var(--bg-alt);aspect-ratio:1/1;overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover .card-img img{transform:scale(1.05)}
+.tag{position:absolute;top:14px;left:14px;background:#fff;color:var(--red);font-weight:700;font-size:.74rem;padding:5px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.tag.red{background:var(--red);color:#fff}
+.card-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:1.25rem;margin-bottom:6px}
+.card-body p{color:var(--muted);font-size:.93rem;flex:1;margin-bottom:16px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font:800 1.5rem Fraunces,serif;color:var(--red)}
+.price small{font:500 .8rem Inter;color:var(--muted)}
+.add{background:var(--red);color:#fff;border:0;border-radius:999px;padding:10px 16px;font:600 .9rem Inter;cursor:pointer;transition:.2s}
+.add:hover{background:var(--red-dark)}
+.add.done{background:#1f8b4c}
+
+/* Pack + chocolate */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
+.feature{border-radius:22px;padding:38px;position:relative;overflow:hidden}
+.feature.pack{background:var(--red);color:#fff}
+.feature.choc{background:#3b2219;color:#fff}
+.feature h3{font-size:1.9rem;margin-bottom:10px}
+.feature p{opacity:.9;margin-bottom:20px}
+.feature .big{font:800 3rem Fraunces,serif;line-height:1}
+.feature .big s{font-size:1.3rem;opacity:.6;margin-left:8px}
+.feature .row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px}
+.feature .deco{position:absolute;right:-10px;top:-20px;font-size:8rem;opacity:.12;pointer-events:none}
+.feature select{width:100%;padding:11px 12px;border-radius:10px;border:0;font:500 .95rem Inter;margin-bottom:10px}
+.btn-white{background:#fff;color:var(--red)}
+.btn-white:hover{background:#ffe9ec}
+.feature.choc .btn-white{color:#3b2219}
+.qty{display:inline-flex;align-items:center;background:rgba(255,255,255,.15);border-radius:999px}
+.qty button{background:none;border:0;color:inherit;width:38px;height:38px;font-size:1.2rem;cursor:pointer}
+.qty span{min-width:26px;text-align:center;font-weight:700}
+
+/* Marató */
+.marato{background:var(--bg-alt)}
+.marato .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.marato img{border-radius:24px;box-shadow:var(--shadow)}
+.marato h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:18px}
+.marato p{color:var(--muted);margin-bottom:16px;font-size:1.05rem}
+.big-quote{border-left:4px solid var(--red);padding:6px 0 6px 18px;margin:22px 0;font:600 1.3rem Fraunces,serif;color:var(--ink)}
+.check{list-style:none;margin-top:10px}
+.check li{padding-left:30px;position:relative;margin-bottom:10px}
+.check li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;background:var(--red);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 22px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--red-soft);color:var(--red);font:800 1.15rem Fraunces;margin-bottom:16px}
+.step h3{font-size:1.15rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.93rem}
+
+/* Recollida */
+.pickup{background:var(--ink);color:#fff;border-radius:26px;padding:50px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.pickup h2{font-size:clamp(1.9rem,3.6vw,2.6rem);margin-bottom:12px}
+.pickup p{opacity:.8}
+.info-list{display:grid;gap:14px}
+.info{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.07);border-radius:14px;padding:14px 18px}
+.info .ic{font-size:1.5rem}
+.info b{display:block}
+.info span{opacity:.75;font-size:.9rem}
+
+/* Sorteig */
+.raffle{background:linear-gradient(135deg,var(--red) 0%,#e2334f 100%);color:#fff;position:relative;overflow:hidden}
+.raffle .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;position:relative}
+.raffle h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:16px}
+.raffle p{opacity:.92;margin-bottom:14px;font-size:1.05rem}
+.raffle .eyebrow{color:#fff;opacity:.85}
+.raffle-card{background:#fff;color:var(--ink);border-radius:22px;padding:32px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.raffle-card h3{font-size:1.4rem;margin-bottom:6px}
+.raffle-card .sub{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+.qr-lock{text-align:center;padding:10px 0}
+.qr-lock .qr-ic{font-size:3rem;margin-bottom:10px}
+.confetti{position:absolute;inset:0;pointer-events:none;opacity:.15;font-size:2rem}
+
+/* Forms */
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:6px}
+input,textarea,select.f{width:100%;padding:12px 14px;border:1.5px solid #ddd;border-radius:12px;font:400 .97rem Inter;margin-bottom:14px;transition:.2s;background:#fff}
+input:focus,textarea:focus,select.f:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.85rem;color:var(--muted);margin-bottom:16px}
+.consent input{width:auto;margin:3px 0 0}
+.hp{position:absolute;left:-9999px}
+
+/* FAQ */
+.faq{max-width:780px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:20px 4px}
+summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";color:var(--red);font-size:1.5rem;line-height:1;transition:.2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px}
+
+/* Footer */
+footer{background:#111;color:#bbb;padding:50px 0 30px;font-size:.92rem}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+footer h4{color:#fff;margin-bottom:12px;font-size:1rem}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+footer ul{list-style:none;display:grid;gap:6px}
+.copy{border-top:1px solid #2a2a2a;margin-top:36px;padding-top:20px;text-align:center;font-size:.82rem;color:#777}
+
+/* Cart drawer */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s;z-index:90}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:#fff;z-index:100;transform:translateX(100%);transition:.3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:1.4rem}
+.x{background:var(--bg-alt);border:0;width:38px;height:38px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+.drawer-body{flex:1;overflow:auto;padding:20px 24px}
+.empty{text-align:center;color:var(--muted);padding:50px 10px}
+.empty .ic{font-size:3rem;margin-bottom:10px}
+.line{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line img,.line .thumb{width:62px;height:62px;border-radius:10px;object-fit:cover;background:var(--bg-alt);display:grid;place-items:center;font-size:1.8rem}
+.line b{display:block;font-size:.95rem;line-height:1.3}
+.line small{color:var(--muted)}
+.lq{display:flex;align-items:center;gap:4px;margin-top:6px}
+.lq button{width:28px;height:28px;border-radius:50%;border:1px solid #ddd;background:#fff;cursor:pointer;font-size:1rem}
+.lq span{min-width:22px;text-align:center;font-weight:600}
+.line .lp{font-weight:700}
+.totals{background:var(--bg-alt);border-radius:14px;padding:16px 18px;margin:18px 0}
+.totals div{display:flex;justify-content:space-between;margin-bottom:6px;font-size:.95rem}
+.totals .disc{color:#1f8b4c;font-weight:600}
+.totals .tot{font:800 1.35rem Fraunces;border-top:1px dashed #ccc;padding-top:10px;margin-top:8px;margin-bottom:0}
+.hint{background:var(--red-soft);color:var(--red-dark);border-radius:12px;padding:12px 14px;font-size:.88rem;margin-bottom:14px}
+.pay-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.pay-opts label{border:1.5px solid #ddd;border-radius:12px;padding:12px;display:flex;gap:8px;align-items:center;cursor:pointer;margin:0;font-weight:500}
+.pay-opts input{width:auto;margin:0;accent-color:var(--red)}
+.pay-opts label:has(input:checked){border-color:var(--red);background:var(--red-soft)}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.25s}
+.modal.on{opacity:1;pointer-events:auto}
+.modal-box{background:#fff;border-radius:24px;max-width:480px;width:100%;padding:38px 32px;text-align:center;transform:scale(.92);transition:.3s}
+.modal.on .modal-box{transform:none}
+.modal-ic{width:76px;height:76px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:2.2rem;margin:0 auto 18px}
+.modal-box h3{font-size:1.75rem;margin-bottom:10px}
+.modal-box p{color:var(--muted);margin-bottom:16px}
+.modal-info{background:var(--bg-alt);border-radius:14px;padding:16px;text-align:left;margin-bottom:22px;font-size:.95rem;display:grid;gap:8px}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:.92rem;z-index:130;transition:.3s;box-shadow:var(--shadow)}
+.toast.on{transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:920px){
+  nav.main{position:fixed;top:0;right:0;height:100vh;width:78%;max-width:320px;background:#fff;flex-direction:column;align-items:flex-start;padding:90px 30px;gap:22px;transform:translateX(100%);transition:.3s;box-shadow:var(--shadow);z-index:60}
+  nav.main.on{transform:none}
+  .menu-toggle{display:block;z-index:70}
+  .hero .wrap,.marato .wrap,.raffle .wrap,.pickup,.duo{grid-template-columns:1fr}
+  .strip .wrap{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  footer .wrap{grid-template-columns:1fr}
+  .pickup{padding:34px 24px}
+  section{padding:64px 0}
+  .hero-badge{left:10px}
+}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.topbar .hide-sm{display:none}}
+.float-cart{display:none}
+@media (max-width:920px){
+  .float-cart{display:flex;position:fixed;bottom:18px;right:18px;z-index:80;box-shadow:0 10px 25px rgba(200,16,46,.4);padding:14px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>❤️ <strong>Projecte solidari</strong> de l'alumnat de l'Institut de Vic</span>
+    <span class="hide-sm">📍 Recollida: <strong>16 de desembre</strong> · Porxo de l'institut · 10:00–13:30 h</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a href="#inici" class="brand">
+      <div class="brand-mark">iV</div>
+      <div class="brand-text"><b>Tasses Solidàries</b><span>Institut de Vic × La Marató</span></div>
+    </a>
+    <button class="menu-toggle" aria-label="Menú" onclick="toggleMenu()">☰</button>
+    <nav class="main" id="nav">
+      <a href="#productes" onclick="closeMenu()">Tasses</a>
+      <a href="#packs" onclick="closeMenu()">Packs i xocolata</a>
+      <a href="#marato" onclick="closeMenu()">La Marató</a>
+      <a href="#sorteig" onclick="closeMenu()">Sorteig</a>
+      <a href="#recollida" onclick="closeMenu()">Recollida</a>
+      <button class="cart-btn" onclick="openCart();closeMenu()">🛒 Cistella <span class="cart-count" id="count">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="inici">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="pill"><span class="dot"></span> Encàrrecs oberts fins al 16 de desembre</span>
+      <h1>Una tassa, una paraula,<br><em>una causa.</em></h1>
+      <p class="lead">Hem dissenyat tasses amb les paraules més boniques (i més nostres) del català. Cada tassa que encarregues és un granet de sorra per a <b>La Marató de TV3</b>.</p>
+      <div class="hero-ctas">
+        <a href="#productes" class="btn btn-red">Fes el teu encàrrec →</a>
+        <a href="#marato" class="btn btn-ghost">Per què ho fem?</a>
+      </div>
+      <div class="hero-facts">
+        <div><b>4,50 €</b>per tassa</div>
+        <div><b>8 €</b>pack de 2 tasses</div>
+        <div><b>100%</b>dels beneficis a La Marató</div>
+      </div>
+    </div>
+    <div class="hero-img reveal">
+      <img src="img/totes-les-tasses.jpg" alt="Les cinc tasses solidàries dissenyades per l'alumnat de l'Institut de Vic">
+      <div class="hero-badge"><div class="heart">♥</div><div><b>Fet a l'institut</b>Dissenys 100% originals</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>☕ 5 dissenys</b><span>en català i amb molt d'amor</span></div>
+    <div><b>🎁 Pack 2×8 €</b><span>s'aplica automàticament</span></div>
+    <div><b>🍫 1 € el got</b><span>de xocolata desfeta</span></div>
+    <div><b>💶 Efectiu o Bizum</b><span>pagues quan recolleixes</span></div>
+  </div>
+</div>
+
+<!-- PRODUCTES -->
+<section id="productes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">La col·lecció</span>
+      <h2>Tria la teva tassa</h2>
+      <p>Paraules que abracen, que fan riure o que donen força. Totes de ceràmica blanca, aptes per a rentaplats i microones.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+
+    <div class="duo" id="packs">
+      <div class="feature pack reveal">
+        <div class="deco">🎁</div>
+        <span class="eyebrow" style="color:#fff;opacity:.85">Oferta solidària</span>
+        <h3>Pack Duo: 2 tasses</h3>
+        <p>Una per a tu i una per regalar. Combina els dos dissenys que vulguis.</p>
+        <div class="big">8 €<s>9 €</s></div>
+        <div style="margin-top:20px">
+          <select id="packA" aria-label="Primera tassa del pack"></select>
+          <select id="packB" aria-label="Segona tassa del pack"></select>
+        </div>
+        <div class="row">
+          <small style="opacity:.85">💡 Si afegeixes 2 tasses soltes, el preu de pack s'aplica sol.</small>
+          <button class="btn btn-white" onclick="addPack()">Afegir pack</button>
+        </div>
+      </div>
+      <div class="feature choc reveal">
+        <div class="deco">🍫</div>
+        <span class="eyebrow" style="color:#f3c9a8">Calentona i solidària</span>
+        <h3>Xocolata desfeta</h3>
+        <p>Espessa, calenta i feta amb cura. Reserva els gots i te'ls servim acabats de fer a la paradeta.</p>
+        <div class="big">1 €<small style="font:500 1rem Inter;opacity:.8"> / got</small></div>
+        <div class="row">
+          <div class="qty"><button onclick="chocQ(-1)" aria-label="Menys">−</button><span id="chocQ">1</span><button onclick="chocQ(1)" aria-label="Més">+</button></div>
+          <button class="btn btn-white" onclick="addChoc()">Afegir a la cistella</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARATÓ -->
+<section class="marato" id="marato">
+  <div class="wrap">
+    <div class="reveal"><img src="img/tassa-marato.jpg" alt="Tassa solidària de La Marató"></div>
+    <div class="reveal">
+      <span class="eyebrow">On van els diners</span>
+      <h2>Tot el que guanyem, per a La Marató de TV3</h2>
+      <p>Aquest projecte neix a les aules de l'Institut de Vic. Hem dissenyat, produït i venem nosaltres mateixos aquestes tasses amb un únic objectiu: <b>sumar-nos a La Marató de TV3</b>.</p>
+      <div class="big-quote">«Més recerca, més esperança.»</div>
+      <p>Un cop cobertos els costos de producció, <b>la totalitat dels beneficis</b> de les tasses i de la xocolata desfeta es donarà a La Marató, que destina els fons a projectes de recerca científica.</p>
+      <ul class="check">
+        <li>Dissenys creats per l'alumnat</li>
+        <li>Beneficis íntegres per a La Marató</li>
+        <li>Farem públic l'import total recaptat</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COM FUNCIONA -->
+<section id="com-funciona">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Fàcil i ràpid</span>
+      <h2>Com funciona l'encàrrec?</h2>
+      <p>Sense pagaments en línia: reserves aquí i pagues quan vens a buscar-ho.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Tria</h3><p>Afegeix tasses, packs o gots de xocolata a la cistella.</p></div>
+      <div class="step reveal"><h3>Encarrega</h3><p>Deixa el teu nom i contacte i envia l'encàrrec. Ens arriba al moment.</p></div>
+      <div class="step reveal"><h3>Preparem</h3><p>Reservem i preparem la teva comanda amb molta cura.</p></div>
+      <div class="step reveal"><h3>Recull i paga</h3><p>El 16 de desembre al porxo de l'institut. En efectiu o Bizum.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SORTEIG -->
+<section class="raffle" id="sorteig">
+  <div class="confetti">✨ ☕ ❤️</div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">🎉 Sorteig exclusiu</span>
+      <h2>Has arribat pel codi QR? Guanya una tassa!</h2>
+      <p>Si has entrat a aquesta web <b>escanejant el nostre codi QR</b> i ens deixes el teu contacte, entres automàticament al <b>sorteig d'una tassa solidària</b>.</p>
+      <p>Només una participació per persona. Farem el sorteig el dia de la paradeta i contactarem amb la persona guanyadora.</p>
+      <p style="font-size:.9rem;opacity:.8">No cal comprar res per participar.</p>
+    </div>
+    <div class="raffle-card reveal" id="raffleCard"></div>
+  </div>
+</section>
+
+<!-- RECOLLIDA -->
+<section id="recollida">
+  <div class="wrap">
+    <div class="pickup reveal">
+      <div>
+        <span class="eyebrow" style="color:#ff8a9b">Recollida de comandes</span>
+        <h2>Ens veiem a la paradeta!</h2>
+        <p>Recull el teu encàrrec, paga còmodament i, si fa fred, pren-te una xocolata desfeta amb nosaltres.</p>
+        <a href="#productes" class="btn btn-red" style="margin-top:24px">Encarregar ara</a>
+      </div>
+      <div class="info-list">
+        <div class="info"><div class="ic">📅</div><div><b>Dimecres, 16 de desembre</b><span>Dia de recollida</span></div></div>
+        <div class="info"><div class="ic">🕙</div><div><b>De 10:00 a 13:30 h</b><span>Horari de la paradeta</span></div></div>
+        <div class="info"><div class="ic">📍</div><div><b>Porxo de l'Institut de Vic</b><span>Paradeta solidària</span></div></div>
+        <div class="info"><div class="ic">💶</div><div><b>Efectiu o Bizum</b><span>Pagament a la recollida</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">Dubtes</span><h2>Preguntes freqüents</h2></div>
+    <div class="faq">
+      <details><summary>Haig de pagar ara?</summary><p>No. L'encàrrec és una reserva. Pagues el dia de la recollida, en efectiu o per Bizum.</p></details>
+      <details><summary>Com funciona el pack de 2 tasses?</summary><p>Cada 2 tasses que encarreguis et costen 8 € en lloc de 9 €. Es calcula automàticament a la cistella, tant si tries el Pack Duo com si afegeixes tasses soltes.</p></details>
+      <details><summary>I si no puc venir el 16 de desembre?</summary><p>Pots enviar algú altre a recollir-ho al teu nom. Si tens qualsevol problema, escriu-nos a <a href="mailto:irati.minaya25@estudiant.ivic.cat">irati.minaya25@estudiant.ivic.cat</a>.</p></details>
+      <details><summary>La xocolata es pot encarregar?</summary><p>Sí! Reserva els gots que vulguis (1 € cadascun) i te'ls servim calents a la paradeta.</p></details>
+      <details><summary>On van exactament els diners?</summary><p>Tots els beneficis es donen a La Marató de TV3, que finança projectes de recerca científica.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand" style="margin-bottom:14px"><div class="brand-mark">iV</div><div class="brand-text"><b style="color:#fff">Tasses Solidàries</b><span style="color:#999">Institut de Vic × La Marató de TV3</span></div></div>
+      <p>Projecte solidari de l'alumnat de l'Institut de Vic. Tots els beneficis es destinen a La Marató de TV3.</p>
+    </div>
+    <div>
+      <h4>La botiga</h4>
+      <ul><li><a href="#productes">Tasses</a></li><li><a href="#packs">Packs i xocolata</a></li><li><a href="#sorteig">Sorteig</a></li><li><a href="#recollida">Recollida</a></li></ul>
+    </div>
+    <div>
+      <h4>Contacte</h4>
+      <ul><li><a href="mailto:irati.minaya25@estudiant.ivic.cat">irati.minaya25@estudiant.ivic.cat</a></li><li>Porxo de l'Institut de Vic</li><li>16/12 · 10:00–13:30 h</li></ul>
+    </div>
+  </div>
+  <div class="copy">© 2026 Tasses Solidàries · Institut de Vic. Fet amb ❤️ per a La Marató.</div>
+</footer>
+
+<button class="btn btn-red float-cart" onclick="openCart()">🛒 <span id="count2">0</span></button>
+
+<!-- CISTELLA -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Cistella">
+  <div class="drawer-head"><h3>La teva cistella</h3><button class="x" onclick="closeCart()" aria-label="Tancar">✕</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<!-- MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const EMAIL = "irati.minaya25@estudiant.ivic.cat";
+const ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL;
+const MUG = 4.5, PACK = 8, CHOC = 1;
+
+const MUGS = [
+  {id:"moixaina", name:"Tu ets la meva moixaina", img:"img/tassa-moixaina.jpg", desc:"Per a aquella persona que és pura tendresa. Moixaina: carícia tendra, amanyac.", tag:"Més venuda", tagRed:true},
+  {id:"definicio", name:"Moixaina · Definició", img:"img/tassa-moixaina-definicio.jpg", desc:"Estil diccionari amb un gatet adormit. «Persona que fa més suau qualsevol dia.»", tag:"Nova"},
+  {id:"bonanca", name:"Tu ets la meva bonança", img:"img/tassa-bonanca.jpg", desc:"La calma del mar després de la tempesta. Per a qui et fa sentir en pau.", tag:"Romàntica"},
+  {id:"nadal", name:"Paraulotes de Nadal", img:"img/tassa-nadal.jpg", desc:"Caganer, tió, cagabandúrries… Totes les expressions nadalenques més nostres.", tag:"Edició Nadal", tagRed:true},
+  {id:"marato", name:"La Marató", img:"img/tassa-marato.jpg", desc:"«Més recerca, més esperança». La tassa oficial del nostre projecte solidari.", tag:"Solidària"}
+];
+const byId = id => MUGS.find(m=>m.id===id);
+const eur = n => n.toFixed(2).replace(".",",") + " €";
+
+/* ---------- Cart state ---------- */
+let cart = JSON.parse(localStorage.getItem("ts_cart")||"[]");
+const save = () => { localStorage.setItem("ts_cart", JSON.stringify(cart)); render(); };
+
+function addMug(id){
+  const l = cart.find(x=>x.type==="mug"&&x.id===id);
+  l ? l.q++ : cart.push({type:"mug",id,q:1});
+  save(); toast("☕ "+byId(id).name+" afegida"); bump();
+}
+function addPack(){
+  const a=document.getElementById("packA").value, b=document.getElementById("packB").value;
+  addMugSilent(a); addMugSilent(b); save();
+  toast("🎁 Pack Duo afegit · 2 tasses per 8 €"); bump();
+}
+function addMugSilent(id){const l=cart.find(x=>x.type==="mug"&&x.id===id); l?l.q++:cart.push({type:"mug",id,q:1});}
+let cq=1;
+function chocQ(d){cq=Math.max(1,cq+d);document.getElementById("chocQ").textContent=cq;}
+function addChoc(){
+  const l=cart.find(x=>x.type==="choc"); l?l.q+=cq:cart.push({type:"choc",q:cq});
+  save(); toast("🍫 "+cq+" got"+(cq>1?"s":"")+" de xocolata afegit"+(cq>1?"s":"")); bump(); cq=1; chocQ(0);
+}
+function changeQ(i,d){cart[i].q+=d; if(cart[i].q<=0) cart.splice(i,1); save();}
+
+function totals(){
+  const mugs = cart.filter(x=>x.type==="mug").reduce((s,x)=>s+x.q,0);
+  const choc = cart.filter(x=>x.type==="choc").reduce((s,x)=>s+x.q,0);
+  const packs = Math.floor(mugs/2), singles = mugs%2;
+  const gross = mugs*MUG + choc*CHOC;
+  const total = packs*PACK + singles*MUG + choc*CHOC;
+  return {mugs,choc,packs,singles,gross,total,disc:gross-total,items:mugs+choc};
+}
+
+/* ---------- Rendering ---------- */
+function renderGrid(){
+  document.getElementById("grid").innerHTML = MUGS.map(m=>`
+    <article class="card reveal">
+      <div class="card-img"><img src="${m.img}" alt="Tassa ${m.name}" loading="lazy"><span class="tag ${m.tagRed?'red':''}">${m.tag}</span></div>
+      <div class="card-body">
+        <h3>${m.name}</h3><p>${m.desc}</p>
+        <div class="card-foot"><div class="price">4,50 €</div>
+        <button class="add" onclick="addMug('${m.id}');flash(this)">+ Afegir</button></div>
+      </div>
+    </article>`).join("");
+  const opts = MUGS.map(m=>`<option value="${m.id}">${m.name}</option>`).join("");
+  packA.innerHTML = opts; packB.innerHTML = opts; packB.selectedIndex = 2;
+}
+function flash(b){b.classList.add("done");b.textContent="✓ Afegida";setTimeout(()=>{b.classList.remove("done");b.textContent="+ Afegir"},1300);}
+
+function render(){
+  const t = totals();
+  count.textContent = t.items; count2.textContent = t.items;
+  const body = document.getElementById("drawerBody");
+  if(!cart.length){
+    body.innerHTML = `<div class="empty"><div class="ic">🛒</div><p>La cistella és buida.</p><p style="margin-top:6px">Afegeix una tassa i fes feliç algú (i La Marató).</p><a href="#productes" onclick="closeCart()" class="btn btn-red" style="margin-top:20px">Veure tasses</a></div>`;
+    return;
+  }
+  const lines = cart.map((x,i)=>{
+    const isM = x.type==="mug", m = isM?byId(x.id):null;
+    return `<div class="line">
+      ${isM?`<img src="${m.img}" alt="">`:`<div class="thumb">🍫</div>`}
+      <div><b>${isM?"Tassa · "+m.name:"Xocolata desfeta (got)"}</b><small>${isM?"4,50 €":"1,00 €"} / u.</small>
+        <div class="lq"><button onclick="changeQ(${i},-1)" aria-label="Menys">−</button><span>${x.q}</span><button onclick="changeQ(${i},1)" aria-label="Més">+</button></div></div>
+      <div class="lp">${eur((isM?MUG:CHOC)*x.q)}</div></div>`;
+  }).join("");
+  const hint = t.mugs%2===1 ? `<div class="hint">🎁 Afegeix <b>1 tassa més</b> i el pack et surt per 8 € (estalvies 1 €).</div>` : "";
+  const keep = {name:val("o_name"),contact:val("o_contact"),notes:val("o_notes"),pay:(document.querySelector('input[name=pay]:checked')||{}).value};
+  body.innerHTML = lines + `
+    <div class="totals">
+      <div><span>Subtotal</span><span>${eur(t.gross)}</span></div>
+      ${t.packs?`<div class="disc"><span>Descompte pack (${t.packs}× 2 tasses)</span><span>−${eur(t.disc)}</span></div>`:""}
+      <div class="tot"><span>Total a pagar</span><span>${eur(t.total)}</span></div>
+    </div>${hint}
+    <form id="orderForm" onsubmit="sendOrder(event)">
+      <h3 style="font-size:1.2rem;margin-bottom:14px">Les teves dades</h3>
+      <label for="o_name">Nom i cognoms *</label><input id="o_name" required autocomplete="name">
+      <label for="o_contact">Correu o telèfon *</label><input id="o_contact" required placeholder="Per avisar-te si cal">
+      <label>Com pagaràs a la recollida?</label>
+      <div class="pay-opts"><label><input type="radio" name="pay" value="Efectiu" checked> 💶 Efectiu</label><label><input type="radio" name="pay" value="Bizum"> 📱 Bizum</label></div>
+      <label for="o_notes">Comentaris (opcional)</label><textarea id="o_notes" rows="2" placeholder="Ex.: curs, qui ho recollirà…"></textarea>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+      <button class="btn btn-red" style="width:100%" id="sendBtn">Enviar encàrrec · ${eur(t.total)}</button>
+      <p style="font-size:.8rem;color:var(--muted);text-align:center;margin-top:10px">No es cobra res ara. Pagues el 16/12 a la paradeta.</p>
+    </form>`;
+  if(keep.name) o_name.value=keep.name; if(keep.contact) o_contact.value=keep.contact; if(keep.notes) o_notes.value=keep.notes;
+  if(keep.pay) document.querySelector(`input[name=pay][value=${keep.pay}]`).checked=true;
+}
+const val = id => (document.getElementById(id)||{}).value||"";
+
+/* ---------- Send order ---------- */
+async function sendOrder(e){
+  e.preventDefault();
+  if(document.querySelector("#orderForm .hp").value) return;
+  const t = totals(), btn = sendBtn;
+  const pay = document.querySelector('input[name=pay]:checked').value;
+  const detail = cart.map(x=> x.type==="mug" ? `${x.q} × Tassa "${byId(x.id).name}"` : `${x.q} × Got de xocolata desfeta`).join("\n");
+  const ref = "TS-" + Date.now().toString(36).toUpperCase().slice(-6);
+  const data = {
+    _subject: `🛒 Nou encàrrec ${ref} · ${o_name.value} · ${eur(t.total)}`,
+    _template: "box", _captcha: "false",
+    "Referència": ref,
+    "Nom": o_name.value,
+    "Contacte": o_contact.value,
+    "Comanda": detail,
+    "Tasses": t.mugs + (t.packs?` (inclou ${t.packs} pack${t.packs>1?"s":""} de 2)`:""),
+    "Gots de xocolata": t.choc,
+    "Total a cobrar": eur(t.total),
+    "Forma de pagament": pay,
+    "Comentaris": o_notes.value || "—",
+    "Origen": fromQR() ? "Codi QR" : "Web"
+  };
+  btn.disabled = true; btn.textContent = "Enviant…";
+  try{
+    const r = await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
+    if(!r.ok) throw 0;
+    const summary = {ref,name:o_name.value,total:eur(t.total),pay,detail};
+    cart=[]; save(); closeCart(); showSuccess(summary);
+  }catch(err){
+    btn.disabled=false; btn.textContent="Tornar-ho a provar";
+    showError(data, detail);
+  }
+}
+function showSuccess(s){
+  openModal(`<div class="modal-ic">✓</div>
+    <h3>Gràcies, ${esc(s.name.split(" ")[0])}! 🎉</h3>
+    <p><b>Estem preparant la teva comanda.</b> El <b>16 de desembre</b> podràs recollir-la a la paradeta ubicada al <b>porxo de l'Institut de Vic</b>, de <b>10 h a 13:30 h</b>.</p>
+    <div class="modal-info">
+      <div>🧾 <b>Referència:</b> ${s.ref}</div>
+      <div>📦 ${esc(s.detail).replace(/\n/g,"<br>📦 ")}</div>
+      <div>💶 <b>Total:</b> ${s.total} · pagament en <b>efectiu o Bizum</b></div>
+    </div>
+    <button class="btn btn-red" onclick="closeModal()" style="width:100%">Entesos, ens hi veiem!</button>`);
+  confettiBurst();
+}
+function showError(data, detail){
+  const body = encodeURIComponent(Object.entries(data).filter(([k])=>!k.startsWith("_")).map(([k,v])=>k+": "+v).join("\n"));
+  openModal(`<div class="modal-ic" style="background:#f0a500">!</div>
+    <h3>No s'ha pogut enviar</h3>
+    <p>Sembla que hi ha un problema de connexió. Pots tornar-ho a provar o enviar-nos l'encàrrec per correu amb un clic:</p>
+    <a class="btn btn-red" style="width:100%;margin-bottom:10px" href="mailto:${EMAIL}?subject=${encodeURIComponent(data._subject)}&body=${body}">✉️ Enviar per correu</a>
+    <button class="btn btn-ghost" style="width:100%" onclick="closeModal()">Tornar</button>`);
+}
+
+/* ---------- Raffle (QR) ---------- */
+function fromQR(){
+  const p = new URLSearchParams(location.search);
+  if(p.get("qr")!==null || /qr/i.test(p.get("utm_source")||"") || p.get("origen")==="qr") localStorage.setItem("ts_qr","1");
+  return localStorage.getItem("ts_qr")==="1";
+}
+function renderRaffle(){
+  const c = document.getElementById("raffleCard");
+  if(localStorage.getItem("ts_raffle")){
+    c.innerHTML = `<div class="qr-lock"><div class="qr-ic">🎟️</div><h3>Ja participes!</h3><p class="sub" style="margin-top:8px">Molta sort! Et contactarem si ets la persona guanyadora.</p></div>`; return;
+  }
+  if(!fromQR()){
+    c.innerHTML = `<div class="qr-lock"><div class="qr-ic">📱</div><h3>Escaneja el codi QR</h3><p class="sub" style="margin-top:8px">El sorteig és exclusiu per a qui entra des del <b>codi QR</b> dels nostres cartells i de la paradeta. Busca'l per l'institut i torna-hi!</p><a href="#productes" class="btn btn-ghost">Mentrestant, mira les tasses</a></div>`; return;
+  }
+  c.innerHTML = `<h3>🎟️ Participa al sorteig</h3><p class="sub">Has entrat des del QR: només et falta deixar-nos el contacte.</p>
+    <form onsubmit="sendRaffle(event)">
+      <label for="r_name">Nom *</label><input id="r_name" required autocomplete="name">
+      <label for="r_mail">Correu electrònic *</label><input id="r_mail" type="email" required autocomplete="email">
+      <label for="r_tel">Telèfon (opcional)</label><input id="r_tel" type="tel" autocomplete="tel">
+      <label class="consent"><input type="checkbox" required> Accepto que facin servir el meu contacte només per al sorteig d'aquest projecte solidari.</label>
+      <input type="text" class="hp" id="r_hp" tabindex="-1" autocomplete="off">
+      <button class="btn btn-red" style="width:100%" id="rBtn">Vull participar 🍀</button>
+    </form>`;
+}
+async function sendRaffle(e){
+  e.preventDefault(); if(r_hp.value) return;
+  rBtn.disabled=true; rBtn.textContent="Enviant…";
+  const data = {_subject:`🎟️ Sorteig tassa · ${r_name.value}`,_template:"box",_captcha:"false","Tipus":"Participació al sorteig (entrada per QR)","Nom":r_name.value,"Correu":r_mail.value,"Telèfon":r_tel.value||"—"};
+  try{
+    const r = await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
+    if(!r.ok) throw 0;
+    localStorage.setItem("ts_raffle","1"); renderRaffle();
+    openModal(`<div class="modal-ic">🍀</div><h3>Ja ets dins del sorteig!</h3><p>Gràcies, ${esc(r_name.value)}. Farem el sorteig el 16 de desembre a la paradeta i avisarem la persona guanyadora.</p><a href="#productes" onclick="closeModal()" class="btn btn-red" style="width:100%">Veure les tasses</a>`);
+    confettiBurst();
+  }catch(err){ rBtn.disabled=false; rBtn.textContent="Tornar-ho a provar"; toast("⚠️ No s'ha pogut enviar. Torna-ho a provar."); }
+}
+
+/* ---------- UI helpers ---------- */
+function openCart(){drawer.classList.add("on");overlay.classList.add("on");}
+function closeCart(){drawer.classList.remove("on");overlay.classList.remove("on");}
+function openModal(h){modalBox.innerHTML=h;modal.classList.add("on");}
+function closeModal(){modal.classList.remove("on");}
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeCart();closeMenu();}});
+function toggleMenu(){nav.classList.toggle("on");}
+function closeMenu(){nav.classList.remove("on");}
+let tt; function toast(m){toastEl.textContent=m;toastEl.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove("on"),2200);}
+const toastEl=document.getElementById("toast");
+function bump(){count.classList.remove("bump");void count.offsetWidth;count.classList.add("bump");}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function confettiBurst(){
+  for(let i=0;i<40;i++){const d=document.createElement("div");d.textContent=["❤️","☕","✨","🎉"][i%4];
+    Object.assign(d.style,{position:"fixed",left:Math.random()*100+"vw",top:"-30px",fontSize:(14+Math.random()*16)+"px",zIndex:200,pointerEvents:"none",transition:`transform ${1.6+Math.random()}s ease-in, opacity 2.4s`});
+    document.body.appendChild(d);requestAnimationFrame(()=>{d.style.transform=`translateY(${110+Math.random()*10}vh) rotate(${Math.random()*720}deg)`;d.style.opacity=0;});
+    setTimeout(()=>d.remove(),3000);}
+}
+
+renderGrid(); render(); renderRaffle();
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
