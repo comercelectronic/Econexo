@@ -348,7 +348,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
   .hero h1{font-size:2.45rem}
   .hero .lead{font-size:1.02rem}
   .hero .wrap{gap:26px}
-  .hero-pic-wrap{order:-1}
+
   .hero-cap{display:none}
   .facts{grid-template-columns:repeat(3,1fr);margin-top:30px}
   .facts div{padding-right:8px;margin-right:12px}
@@ -387,6 +387,35 @@ footer a:hover{color:var(--ink);text-decoration:underline}
   body.has-items .toast{bottom:92px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.38;pointer-events:none;z-index:-1}
+.blob.b1{width:520px;height:520px;background:#ffd3da;top:-160px;left:-160px;animation:float 16s ease-in-out infinite}
+.blob.b2{width:460px;height:460px;background:#d6def0;bottom:-180px;right:-120px;animation:float 19s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(60px,40px) scale(1.08)}}
+.pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);font-weight:500;font-size:.85rem;padding:7px 16px 7px 8px;border-radius:999px;margin-bottom:24px;box-shadow:0 6px 18px -10px rgba(0,0,0,.15)}
+.pill b{background:var(--red);color:#fff;border-radius:999px;padding:3px 10px;font-size:.74rem;font-weight:600}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero-pic-wrap{position:relative}
+.hero-pic{box-shadow:0 18px 50px -18px rgba(22,23,26,.25)}
+.hero-pic img{aspect-ratio:4/3.2!important}
+.hero-badge{position:absolute;left:-22px;bottom:30px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-radius:16px;box-shadow:0 18px 50px -18px rgba(22,23,26,.3);padding:12px 18px 12px 12px;display:flex;gap:12px;align-items:center;font-size:.84rem;animation:bob 6s ease-in-out infinite}
+.hero-badge .bi{width:40px;height:40px;border-radius:11px;background:var(--red);color:#fff;display:grid;place-items:center}
+.hero-badge b{display:block;font-size:.93rem}
+.hero-badge.two{left:auto;right:-16px;bottom:auto;top:28px;animation-delay:-3s}
+.hero-badge.two .bi{background:#4b66a6}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.made .wrap{grid-template-columns:1fr!important;max-width:760px;text-align:center}
+.made .nums{justify-content:center}
+@media (max-width:980px){.hero-badge{left:10px}.hero-badge.two{right:10px}}
+@media (max-width:560px){.hero-badge.two{display:none}.hero-badge{bottom:12px}}
+@media (prefers-reduced-motion:reduce){.blob,.hero-badge{animation:none}}
+.marquee{background:var(--red);color:#fff;overflow:hidden;padding:20px 0}
+.marquee-track{display:flex;width:max-content;animation:marq 40s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{font:italic 500 clamp(1.4rem,3vw,2.2rem) Newsreader,serif;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.marquee span::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff;opacity:.55}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 </style>
 </head>
 <body>
@@ -401,6 +430,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12.5H6z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></symbol>
   <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a3.5 3.5 0 0 0 0 7v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-2a3.5 3.5 0 0 0 0-7z"/><path d="M14 5v14" stroke-dasharray="2 2.5"/></symbol>
   <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM18 14h2.5M14 18v2.5"/></symbol>
@@ -439,27 +469,33 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 <main id="inici">
 
 <section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap">
     <div class="rv">
-      <span class="kicker">Paradeta solidària · Nadal 2026</span>
-      <h1>Tasses amb paraules que <span>escalfen</span></h1>
-      <p class="lead">Nou dissenys fets per l'alumnat de l'Institut de Vic. Tria la teva, encarrega-la aquí i passa a recollir-la per la paradeta. Els beneficis van a La Marató de 3Cat.</p>
+      <div class="pill"><b>Nou</b> Encàrrecs oberts fins al 16 de desembre</div>
+      <h1>Una tassa, una paraula, <em>una causa.</em></h1>
+      <p class="lead">Hem dissenyat tasses amb les paraules més boniques —i més nostres— del català. Cada encàrrec és una aportació a <b>La Marató de 3Cat</b>.</p>
       <div class="ctas">
-        <a href="#tasses" class="btn btn-red">Veure les tasses <svg class="ic"><use href="#i-arrow"/></svg></a>
-        <a href="#com-funciona" class="btn btn-line">Com funciona</a>
+        <a href="#tasses" class="btn btn-red">Fes el teu encàrrec <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="#marato" class="btn btn-line">Per què ho fem</a>
       </div>
       <div class="facts">
-        <div><b>4,50 €</b>la tassa</div>
-        <div><b>8 €</b>2 tasses</div>
+        <div><b>4,50 €</b>per tassa</div>
+        <div><b>8 €</b>pack de 2 tasses</div>
         <div><b>1 €</b>la xocolata</div>
       </div>
     </div>
     <div class="hero-pic-wrap rv">
-      <div class="hero-pic"><img src="img/hero-tasses.jpg" alt="Tres de les tasses solidàries: moixaina, els millors regals es comparteixen i bonança" width="1800" height="1100" fetchpriority="high"></div>
-      <div class="hero-cap"><span>Dissenyades i preparades a l'institut</span><span>9 models</span></div>
+      <div class="hero-pic"><img src="img/totes-les-tasses.jpg" alt="Les tasses solidàries dissenyades per l'alumnat de l'Institut de Vic" fetchpriority="high"></div>
+      <div class="hero-badge"><div class="bi"><svg class="ic"><use href="#i-spark"/></svg></div><div><b>Dissenys originals</b>Creats a l'institut</div></div>
+      <div class="hero-badge two"><div class="bi"><svg class="ic"><use href="#i-heart"/></svg></div><div><b>Per La Marató</b>de 3Cat</div></div>
     </div>
   </div>
 </section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track"><span>moixaina</span><span>bonança</span><span>més recerca, més esperança</span><span>feliços i junts</span><span>manta, cafè i bona companyia</span><span>caganer</span><span>junts fem més força</span><span>els millors regals es comparteixen</span><span>tros de tió</span><span>cagabandúrries</span><span>moixaina</span><span>bonança</span><span>més recerca, més esperança</span><span>feliços i junts</span><span>manta, cafè i bona companyia</span><span>caganer</span><span>junts fem més força</span><span>els millors regals es comparteixen</span><span>tros de tió</span><span>cagabandúrries</span></div>
+</div>
 
 <div class="perks">
   <div class="wrap">
@@ -501,7 +537,6 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 
 <section class="made" style="padding-top:0">
   <div class="wrap">
-    <figure class="rv"><img src="img/taller.jpg" alt="Una de les tasses, acabada de fer, al taller de l'institut" loading="lazy" width="1100" height="1375"><figcaption>Al taller de l'institut</figcaption></figure>
     <div class="rv">
       <span class="kicker">Fet a l'institut</span>
       <h2>De l'aula a la teva taula</h2>
