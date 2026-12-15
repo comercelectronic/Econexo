@@ -134,6 +134,7 @@ export async function executa({ cal = CAL, store, env, fetch, avui, hora, ara = 
 }
 
 export default async () => {
+  if (PAUSADA) { console.log('Publicació automàtica a Instagram aturada.'); return new Response('aturada'); }
   try {
     const ara = new Date();
     const r = await executa({ store: getStore('instagram'), env: process.env, fetch, avui: avuiMadrid(ara), hora: horaMadrid(ara) });
@@ -142,5 +143,6 @@ export default async () => {
   return new Response('ok');
 };
 
-// Cada 15 minuts (l'hora de cada post és la de Madrid)
-export const config = { schedule: '*/15 * * * *' };
+// PUBLICACIÓ AUTOMÀTICA ATURADA (15/12/2026): la funció ja no es programa i no publica res.
+// Per reactivar-la: torna a posar «export const config = { schedule: '*/15 * * * *' };» i treu PAUSADA.
+const PAUSADA = true;

@@ -1,5 +1,7 @@
 # Instagram d'ECOyNEXO
 
+> **Aturat des del 15/12/2026:** la publicació automàtica està desactivada (`PAUSADA` i sense `schedule` a `netlify/functions/instagram-publica.mjs`). Per reactivar-la, desfés aquests dos canvis.
+
 Publicació automàtica: cada 15 minuts, la funció programada
 `netlify/functions/instagram-publica.mjs` mira si a `calendario.json` hi ha un post al qual ja li ha arribat l'hora i el publica.
 
