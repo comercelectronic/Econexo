@@ -200,7 +200,7 @@ td.n{text-align:right}
       <div class="panel stack">
         <h3>Com funciona</h3>
         <ol class="steps">
-          <li><span><b>Fase 1 · Escape (1 h, amb pressió).</b> Sis parades repartides per l'aula, el taller i el supermercat (dues a cada espai). A cada parada, primer un repte físic curt i després la prova. L'app us dona una endevinalla: aneu-hi, escanegeu el QR o escriviu el codi del cartell i es desbloqueja la prova (tres de Dinamització del PdV i tres d'Excel).</span></li>
+          <li><span><b>Fase 1 · Escape (1 h, amb pressió).</b> Sis parades repartides per l'aula, el taller i el supermercat (dues a cada espai). A cada parada, primer un duel físic contra el professor i després la prova. L'app us dona una endevinalla: aneu-hi, escanegeu el QR o escriviu el codi del cartell i es desbloqueja la prova (tres de Dinamització del PdV i tres d'Excel).</span></li>
           <li><span><b>Caixa forta.</b> Amb els tres números obriu el sobre de pistes del Murdoku.</span></li>
           <li><span><b>Fase 2 · Murdoku (sense cronòmetre).</b> Hi ha sis cartells amagats pel pati amb més pistes. Trobeu-los, creueu-ho tot, col·loqueu els 7 personatges a la graella i acuseu: qui, amb què i on.</span></li>
         </ol>
@@ -297,12 +297,12 @@ try{ const raw = localStorage.getItem(LS); if(raw) S = Object.assign(S, JSON.par
 S.unlocked=S.unlocked||{}; S.cartells=S.cartells||{}; S.fit=S.fit||{};
 /* Reptes físics: a cada parada, abans de poder respondre la prova (sempre amb versió adaptada) */
 const REPTES={
-  ean:{t:"20 flexions entre tot l'equip",d:"Repartiu-les com vulgueu. Es poden fer recolzats a la paret o amb els genolls a terra."},
-  marge:{t:"Planxa de 30 segons",d:"Tot l'equip alhora, amb els avantbraços a terra. Versió adaptada: amb els genolls a terra.",s:30},
-  estoc:{t:"30 esquats entre tot l'equip",d:"Peus a l'amplada de les espatlles i esquena recta. Versió adaptada: asseure's i aixecar-se d'una cadira."},
-  sumasi:{t:"40 jumping jacks entre tot l'equip",d:"Salts obrint braços i cames. Versió sense salt: pas lateral obrint els braços."},
-  buscarv:{t:"Cadira a la paret 30 segons",d:"Tot l'equip alhora: esquena a la paret i genolls doblegats. Versió adaptada: menys flexió de genolls.",s:30},
-  trams:{t:"10 gambades per persona (5 per cama)",d:"Pas llarg endavant i baixar el genoll de darrere. Versió adaptada: 10 elevacions de genolls."}
+  ean:{t:"Flexions: qui en fa més en 30 segons?",d:"Un de vosaltres contra el professor. Versió adaptada: recolzats a la paret o amb els genolls a terra.",s:30},
+  marge:{t:"Planxa: qui aguanta més?",d:"Un de vosaltres contra el professor, amb els avantbraços a terra. Versió adaptada: amb els genolls a terra."},
+  estoc:{t:"Esquats: qui en fa més en 30 segons?",d:"Un de vosaltres contra el professor. Versió adaptada: asseure's i aixecar-se d'una cadira.",s:30},
+  sumasi:{t:"Jumping jacks: qui en fa més en 30 segons?",d:"Un de vosaltres contra el professor. Versió sense salt: pas lateral obrint els braços.",s:30},
+  buscarv:{t:"Cadira a la paret: qui aguanta més?",d:"Un de vosaltres contra el professor: esquena a la paret i genolls doblegats."},
+  trams:{t:"Gambades: qui en fa més en 30 segons?",d:"Un de vosaltres contra el professor, alternant cames. Versió adaptada: elevacions de genolls.",s:30}
 };
 function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){} }
 function h(s){ let x=5381; for(const c of s) x=((x<<5)+x+c.charCodeAt(0))>>>0; return x.toString(36); }
@@ -396,10 +396,13 @@ function renderTests(){
     const el=document.createElement("article"); el.className="ticket"+(done?" done":"")+(!open&&!isCur?" locked":""); el.id="t-"+t.id;
     let inner;
     if(done) inner=`<h3>${t.title}</h3><div class="reward">Pista desbloquejada: <b>${esc(D.clues[t.clue].text)}</b>${t.digit!=null?`<br>Número de la caixa: <b>${t.digit}</b>`:""}</div>`;
-    else if(open && REPTES[t.id] && !S.fit[t.id]){ const R=REPTES[t.id];
-      inner=`<h3>💪 Repte físic</h3><p class="riddle" style="margin:6px 0">${esc(R.t)}</p><p class="muted" style="font-size:14px">${esc(R.d)}</p>
-        <p class="hint">Primer el repte, després la prova. Qui no el pugui fer per salut fa de comptador o comptadora.</p>
-        <div class="row" style="align-items:center">${R.s?`<button type="button" data-fitgo="${t.id}">Començar (${R.s} s)</button><span id="fit-${t.id}" style="font:600 22px var(--mono,monospace)"></span>`:""}<button type="button" data-fit="${t.id}" ${R.s?"disabled":""}>Repte fet ✓</button></div>`; }
+    else if(open && REPTES[t.id] && !S.fit[t.id]){ const R=REPTES[t.id], perd=(S.fitLost||{})[t.id]||0;
+      inner=`<h3>💪 Repte: guanyeu el professor</h3><p class="riddle" style="margin:6px 0">${esc(R.t)}</p><p class="muted" style="font-size:14px">${esc(R.d)}</p>
+        ${R.s?`<div class="row" style="align-items:center"><button type="button" class="ghost" data-fitgo="${t.id}">Cronòmetre de ${R.s} s</button><span id="fit-${t.id}" style="font:600 22px var(--mono,monospace)"></span></div>`:""}
+        <form class="row" data-fitok="${t.id}" style="align-items:flex-end"><label class="f">Codi del professor (quan guanyeu)<input id="fitc-${t.id}" type="password" inputmode="numeric" autocomplete="off"></label><button type="submit">Validar</button></form>
+        <div class="row"><button type="button" class="ghost" data-fitlost="${t.id}">Ha guanyat el professor: +1 minut i tornem-hi</button></div>
+        <span class="err" id="fiterr-${t.id}"></span>
+        <p class="hint">Si guanya el professor, ho torna a intentar una altra persona de l'equip${perd?` (intents perduts: ${perd})`:""}. Qui no pugui fer exercici per salut fa de jutge o comptador.</p>`; }
     else if(open) inner=`<h3>${t.title}</h3><div>${t.body}</div>
         <form class="stack" data-id="${t.id}">
           <div class="row">${t.fields.map((f,k)=>`<label class="f">${f.label}<input id="in-${t.id}-${k}" autocomplete="off" inputmode="${f.mode||"decimal"}"></label>`).join("")}</div>
@@ -414,9 +417,12 @@ function renderTests(){
     el.innerHTML=`<div class="hd"><span class="mod ${t.mod==="DPV"?"dpv":"ai"}">${t.mod==="DPV"?"Dinamització PdV":"Aplicacions informàtiques"}</span><span class="state">${done?"Resolta":"Parada "+(i+1)}</span></div><div class="bd">${inner}</div>`;
     box.appendChild(el);
   });
-  box.querySelectorAll("[data-fit]").forEach(b=>b.onclick=()=>{ S.fit[b.dataset.fit]=1; save(); renderTests(); toast("Repte superat! Ara, la prova"); });
-  box.querySelectorAll("[data-fitgo]").forEach(b=>b.onclick=()=>{ const id=b.dataset.fitgo, R=REPTES[id], out=$("#fit-"+id), ok=box.querySelector(`[data-fit="${id}"]`); b.disabled=true; let n=R.s; out.textContent=n+" s";
-    const iv=setInterval(()=>{ n--; out.textContent=n>0?n+" s":"Fet!"; if(n<=0){ clearInterval(iv); ok.disabled=false; } },1000); });
+  box.querySelectorAll("form[data-fitok]").forEach(f=>f.onsubmit=ev=>{ ev.preventDefault(); const id=f.dataset.fitok, v=$("#fitc-"+id).value.trim();
+    if(h(v)!==D.pinHash){ $("#fiterr-"+id).textContent="Codi incorrecte: l'ha d'escriure el professor."; return; }
+    S.fit[id]=1; save(); renderTests(); toast("Heu guanyat el professor! Ara, la prova"); });
+  box.querySelectorAll("[data-fitlost]").forEach(b=>b.onclick=()=>{ const id=b.dataset.fitlost; S.fitLost=S.fitLost||{}; S.fitLost[id]=(S.fitLost[id]||0)+1; S.penalty++; save(); renderTests(); tick(); toast("+1 minut. Torneu-hi amb una altra persona!"); });
+  box.querySelectorAll("[data-fitgo]").forEach(b=>b.onclick=()=>{ const id=b.dataset.fitgo, R=REPTES[id], out=$("#fit-"+id); b.disabled=true; let n=R.s; out.textContent=n+" s";
+    const iv=setInterval(()=>{ n--; out.textContent=n>0?n+" s":"Temps!"; if(n<=0){ clearInterval(iv); b.disabled=false; } },1000); });
   const uf=box.querySelector("form[data-unlock]");
   if(uf) uf.onsubmit=ev=>{ ev.preventDefault(); const m=unlockStation($("#st-in").value,false); if(m) $("#st-err").textContent=m; };
   box.querySelectorAll("form[data-id]").forEach(f=>f.onsubmit=ev=>{
@@ -516,7 +522,7 @@ $("#pinForm").onsubmit=ev=>{
   if(h($("#pinIn").value.trim())!==D.pinHash){ $("#pinErr").textContent="PIN incorrecte"; return; }
   $("#pinForm").hidden=true; $("#teacher").hidden=false; $("#teacher").innerHTML=D.teacherHTML+`
     <div class="panel stack"><h3>Aquest dispositiu</h3>
-    <p class="muted">${esc(S.team||"Sense equip")} · Proves: ${Object.keys(S.solved).length}/6 · Reptes físics: ${Object.keys(S.fit||{}).length}/6 · Cartells: ${Object.keys(S.cartells).length}/6 · Errors: ${Object.values(S.errors).reduce((a,b)=>a+b,0)} · Fase ${S.phase}${S.done?" · Cas resolt":""}</p>
+    <p class="muted">${esc(S.team||"Sense equip")} · Proves: ${Object.keys(S.solved).length}/6 · Duels guanyats: ${Object.keys(S.fit||{}).length}/6 · Duels perduts: ${Object.values(S.fitLost||{}).reduce((a,b)=>a+b,0)} · Cartells: ${Object.keys(S.cartells).length}/6 · Errors: ${Object.values(S.errors).reduce((a,b)=>a+b,0)} · Fase ${S.phase}${S.done?" · Cas resolt":""}</p>
     <div class="row"><button class="ghost" id="tSkip">Obrir la Fase 2 sense codi</button><button class="ghost" id="tReset">Reiniciar el dispositiu</button></div></div>`;
   $("#tSkip").onclick=()=>{ S.vault=true; S.phase=2; S.start=null; S.penalty=0; save(); hud(); tick(); toast("Fase 2 oberta"); };
   $("#tReset").onclick=e=>{ if(!e.target.dataset.c){ e.target.dataset.c=1; e.target.textContent="Segur? Esborra tot el progrés"; return; } try{localStorage.removeItem(LS);}catch(_){ } location.hash="inici"; location.reload(); };
