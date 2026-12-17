@@ -201,7 +201,7 @@ td.n{text-align:right}
         <h3>Com funciona</h3>
         <ol class="steps">
           <li><span><b>Fase 1 · Escape (1 h, amb pressió).</b> Sis parades repartides per l'aula, el taller i el supermercat (dues a cada espai). A cada parada, primer un duel físic contra el professor i després la prova. L'app us dona una endevinalla: aneu-hi, escanegeu el QR o escriviu el codi del cartell i es desbloqueja la prova (tres de Dinamització del PdV i tres d'Excel).</span></li>
-          <li><span><b>Caixa forta.</b> Amb els tres números obriu el sobre de pistes del Murdoku.</span></li>
+          <li><span><b>Caixa forta.</b> Amb els tres números obriu, aquí mateix a l'app, el sobre amb les declaracions.</span></li>
           <li><span><b>Fase 2 · Murdoku (sense cronòmetre).</b> Hi ha sis cartells amagats pel pati amb més pistes. Trobeu-los, creueu-ho tot, col·loqueu els 7 personatges a la graella i acuseu: qui, amb què i on.</span></li>
         </ol>
         <p class="muted">Cada equip té la seva ruta perquè no coincidiu tots al mateix lloc. A la Fase 1 hi ha cronòmetre: cada error suma 1 minut de penalització i, després de dos errors en una prova, apareix una ajuda. La Fase 2 no té temps ni penalitzacions.</p>
@@ -229,6 +229,7 @@ td.n{text-align:right}
       </form>
     </div>
     <p class="err" id="vaultErr" style="margin-top:-6px"></p>
+    <div id="vaultOpen" hidden></div>
   </section>
 
   <!-- MURDOKU -->
@@ -433,10 +434,14 @@ function renderTests(){
   });
 }
 function vaultDigits(){ return D.pairs.map(p=>p.every(id=>S.solved[id]) ? D.vaultDigits[D.pairs.indexOf(p)] : null); }
-function renderDials(){ $("#dials").innerHTML=vaultDigits().map(d=>`<div class="dial ${d!=null?"on":""}">${d!=null?d:"?"}</div>`).join(""); }
+function renderVaultOpen(){ const box=$("#vaultOpen"); if(!box) return; box.hidden=!S.vault; $("#vaultForm").hidden=!!S.vault; if(!S.vault) return;
+  box.innerHTML=`<div class="solved stack"><h3>📂 Sobre obert: les declaracions</h3><ul style="margin:0;padding-left:20px">${D.tests.map(t=>`<li>${esc(D.clues[t.clue].text)}</li>`).join("")}</ul>
+    <p><b>Torneu a l'aula</b> i ensenyeu aquesta pantalla al professor. Amb aquestes declaracions, qui creieu que va atacar la profe?</p>
+    <p class="muted" style="font-size:13px">Opcional: la <a href="#murdoku">Fase 2 (Murdoku)</a> permet resoldre el cas amb una graella de lògica.</p></div>`; }
+function renderDials(){ renderVaultOpen(); $("#dials").innerHTML=vaultDigits().map(d=>`<div class="dial ${d!=null?"on":""}">${d!=null?d:"?"}</div>`).join(""); }
 $("#vaultForm").onsubmit=ev=>{
   ev.preventDefault(); const v=$("#vaultIn").value.replace(/\D/g,"");
-  if(h(v)===D.vaultHash){ S.vault=true; S.phase=2; S.start=null; S.penalty=0; save(); hud(); tick(); toast("Sobre obert! Comença la Fase 2"); location.hash="murdoku"; }
+  if(h(v)===D.vaultHash){ S.vault=true; S.phase=2; S.start=null; S.penalty=0; save(); hud(); tick(); toast("Sobre obert! Ja teniu les declaracions"); renderDials(); $("#vaultOpen").scrollIntoView({block:"center"}); }
   else { $("#vaultErr").textContent="Codi incorrecte. Mireu els números que heu guanyat a les proves."; }
 };
 
