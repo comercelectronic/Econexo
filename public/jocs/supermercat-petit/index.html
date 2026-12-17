@@ -167,7 +167,6 @@ td.n{text-align:right}
   <nav class="tabs" aria-label="Seccions">
     <a href="#inici">Expedient</a>
     <a href="#escape">Fase 1 · Escape</a>
-    <a href="#murdoku">Fase 2 · Murdoku</a>
     <a href="#docent">Docent</a>
   </nav>
 
@@ -201,8 +200,7 @@ td.n{text-align:right}
         <h3>Com funciona</h3>
         <ol class="steps">
           <li><span><b>Fase 1 · Escape (1 h, amb pressió).</b> Sis parades repartides per tres aules del costat (dues a cada aula). A cada parada, primer un duel físic contra el professor i després la prova. L'app us dona una endevinalla: aneu-hi, escanegeu el QR o escriviu el codi del cartell i es desbloqueja la prova (tres de Dinamització del PdV i tres d'Excel).</span></li>
-          <li><span><b>Caixa forta.</b> Amb els tres números obriu, aquí mateix a l'app, el sobre amb les declaracions.</span></li>
-          <li><span><b>Fase 2 · Murdoku (sense cronòmetre).</b> Hi ha sis cartells amagats pel pati amb més pistes. Trobeu-los, creueu-ho tot, col·loqueu els 7 personatges a la graella i acuseu: qui, amb què i on.</span></li>
+          <li><span><b>Caixa forta i acusació.</b> Cada prova us dona una coartada que descarta un sospitós. Amb els tres números obriu la caixa forta: qui no té coartada és el culpable. Acuseu-lo a l'app.</span></li>
         </ol>
         <p class="muted">Cada equip té la seva ruta perquè no coincidiu tots al mateix lloc. A la Fase 1 hi ha cronòmetre: cada error suma 1 minut de penalització i, després de dos errors en una prova, apareix una ajuda. La Fase 2 no té temps ni penalitzacions.</p>
       </div>
@@ -297,6 +295,16 @@ let S = {team:"",names:"",solved:{},errors:{},vault:false,start:null,phase:1,boa
 try{ const raw = localStorage.getItem(LS); if(raw) S = Object.assign(S, JSON.parse(raw)); }catch(e){}
 S.unlocked=S.unlocked||{}; S.cartells=S.cartells||{}; S.fit=S.fit||{};
 /* Reptes físics: a cada parada, abans de poder respondre la prova (sempre amb versió adaptada) */
+/* Coartades de l'escape: cada prova descarta un sospitós; la de la darrera parada apunta al mòbil del crim */
+const COARTADES={
+  ean:"La Sara té coartada: a les 08:10 era a la sala d'estudis i va signar la llista d'assistència.",
+  marge:"En Pol té coartada: era a consergeria fent fotocòpies i el conserge el va veure tota l'estona.",
+  estoc:"En Marc té coartada: la càmera del passadís el grava al provador des de les 08:00 fins a les 08:20.",
+  sumasi:"La Laia té coartada: surt a les fotos del partit de futbol del pati de les 08:00.",
+  buscarv:"La Núria té coartada: era al pati, fent d'àrbitra del mateix partit que jugava la Laia.",
+  trams:"Al costat de la profe hi havia una pistola d'etiquetes i preus canviats. Algú volia tocar els marges abans de l'auditoria."
+};
+const SOSPITOSOS=["Arnau","Marc","Sara","Pol","Núria","Laia"];
 const REPTES={
   ean:{t:"Flexions: qui en fa més en 30 segons?",d:"Un de vosaltres contra el professor. Versió adaptada: recolzats a la paret o amb els genolls a terra.",s:30},
   marge:{t:"Planxa: qui aguanta més?",d:"Un de vosaltres contra el professor, amb els avantbraços a terra. Versió adaptada: amb els genolls a terra."},
@@ -335,11 +343,11 @@ addEventListener("hashchange",route);
 function hud(){
   $("#teamChip").textContent = S.team || "Equip —";
   const n = Object.keys(S.solved).length;
-  $("#scoreChip").textContent = S.vault ? (S.done ? "Cas resolt" : "Fase 2") : `Proves ${n}/6`;
+  $("#scoreChip").textContent = S.vault ? (S.done ? "Cas resolt" : "Caixa oberta") : `Proves ${n}/6`;
 }
 function tick(){
   const el=$("#timer");
-  if(S.phase===2){ el.textContent="Sense temps"; el.classList.remove("low"); el.style.fontSize="13px"; return; }
+  if(S.phase===2){ el.textContent=S.escapeSec!=null?"Temps "+String(Math.floor(S.escapeSec/60)).padStart(2,"0")+":"+String(S.escapeSec%60).padStart(2,"0"):"Acabat"; el.classList.remove("low"); el.style.fontSize="13px"; return; }
   el.style.fontSize="";
   if(!S.start){ el.textContent="60:00"; el.classList.remove("low"); return; }
   const left = 60*60 - Math.floor((Date.now()-S.start)/1000) - S.penalty*60;
@@ -396,7 +404,7 @@ function renderTests(){
     const done=!!S.solved[t.id], open=!!S.unlocked[t.id], isCur=cur&&cur.id===t.id, errs=S.errors[t.id]||0;
     const el=document.createElement("article"); el.className="ticket"+(done?" done":"")+(!open&&!isCur?" locked":""); el.id="t-"+t.id;
     let inner;
-    if(done) inner=`<h3>${t.title}</h3><div class="reward">Pista desbloquejada: <b>${esc(D.clues[t.clue].text)}</b>${t.digit!=null?`<br>Número de la caixa: <b>${t.digit}</b>`:""}</div>`;
+    if(done) inner=`<h3>${t.title}</h3><div class="reward">Pista desbloquejada: <b>${esc(COARTADES[t.id]||D.clues[t.clue].text)}</b>${t.digit!=null?`<br>Número de la caixa: <b>${t.digit}</b>`:""}</div>`;
     else if(open && REPTES[t.id] && !S.fit[t.id]){ const R=REPTES[t.id], perd=(S.fitLost||{})[t.id]||0;
       inner=`<h3>💪 Repte: guanyeu el professor</h3><p class="riddle" style="margin:6px 0">${esc(R.t)}</p><p class="muted" style="font-size:14px">${esc(R.d)}</p>
         ${R.s?`<div class="row" style="align-items:center"><button type="button" class="ghost" data-fitgo="${t.id}">Cronòmetre de ${R.s} s</button><span id="fit-${t.id}" style="font:600 22px var(--mono,monospace)"></span></div>`:""}
@@ -435,13 +443,18 @@ function renderTests(){
 }
 function vaultDigits(){ return D.pairs.map(p=>p.every(id=>S.solved[id]) ? D.vaultDigits[D.pairs.indexOf(p)] : null); }
 function renderVaultOpen(){ const box=$("#vaultOpen"); if(!box) return; box.hidden=!S.vault; $("#vaultForm").hidden=!!S.vault; if(!S.vault) return;
-  box.innerHTML=`<div class="solved stack"><h3>📂 Sobre obert: les declaracions</h3><ul style="margin:0;padding-left:20px">${D.tests.map(t=>`<li>${esc(D.clues[t.clue].text)}</li>`).join("")}</ul>
-    <p><b>Torneu a l'aula</b> i ensenyeu aquesta pantalla al professor. Amb aquestes declaracions, qui creieu que va atacar la profe?</p>
-    <p class="muted" style="font-size:13px">Opcional: la <a href="#murdoku">Fase 2 (Murdoku)</a> permet resoldre el cas amb una graella de lògica.</p></div>`; }
+  const res = S.acusat ? (S.acusat==="Arnau"
+      ? `<div class="reward"><b>Correcte! ${esc(D.solvedText)}</b></div>`
+      : `<p class="err">${esc(S.acusat)} té coartada. Repasseu les pistes i torneu-ho a provar.</p>`) : "";
+  box.innerHTML=`<div class="solved stack"><h3>📂 Caixa oberta: les pistes</h3><ul style="margin:0;padding-left:20px">${D.tests.map(t=>`<li>${esc(COARTADES[t.id])}</li>`).join("")}</ul>
+    ${S.acusat==="Arnau" ? res : `<form class="row" id="acusaForm" style="align-items:flex-end"><label class="f">Qui no té coartada?<select id="acusaSel"><option value="">Tria…</option>${SOSPITOSOS.map(n=>`<option>${n}</option>`).join("")}</select></label><button type="submit">Acusar</button></form>${res}`}
+    ${S.escapeSec!=null?`<p><b>Temps de l'equip:</b> ${String(Math.floor(S.escapeSec/60)).padStart(2,"0")}:${String(S.escapeSec%60).padStart(2,"0")} (amb penalitzacions)</p>`:""}
+    <p class="muted" style="font-size:13px">Quan acabeu, torneu a l'aula 1 i ensenyeu aquesta pantalla al professor.</p></div>`;
+  const af=$("#acusaForm"); if(af) af.onsubmit=ev=>{ ev.preventDefault(); const v=$("#acusaSel").value; if(!v) return; S.acusat=v; if(v==="Arnau"){ S.done=true; S.endTime=Date.now(); } else { S.penalty++; } save(); hud(); renderVaultOpen(); }; }
 function renderDials(){ renderVaultOpen(); $("#dials").innerHTML=vaultDigits().map(d=>`<div class="dial ${d!=null?"on":""}">${d!=null?d:"?"}</div>`).join(""); }
 $("#vaultForm").onsubmit=ev=>{
   ev.preventDefault(); const v=$("#vaultIn").value.replace(/\D/g,"");
-  if(h(v)===D.vaultHash){ S.vault=true; S.phase=2; S.start=null; S.penalty=0; save(); hud(); tick(); toast("Sobre obert! Ja teniu les declaracions"); renderDials(); $("#vaultOpen").scrollIntoView({block:"center"}); }
+  if(h(v)===D.vaultHash){ if(S.start) S.escapeSec=Math.round((Date.now()-S.start)/1000)+S.penalty*60; S.vault=true; S.phase=2; S.start=null; S.penalty=0; save(); hud(); tick(); toast("Caixa oberta! Qui no té coartada?"); renderDials(); $("#vaultOpen").scrollIntoView({block:"center"}); }
   else { $("#vaultErr").textContent="Codi incorrecte. Mireu els números que heu guanyat a les proves."; }
 };
 
@@ -527,9 +540,9 @@ $("#pinForm").onsubmit=ev=>{
   if(h($("#pinIn").value.trim())!==D.pinHash){ $("#pinErr").textContent="PIN incorrecte"; return; }
   $("#pinForm").hidden=true; $("#teacher").hidden=false; $("#teacher").innerHTML=D.teacherHTML+`
     <div class="panel stack"><h3>Aquest dispositiu</h3>
-    <p class="muted">${esc(S.team||"Sense equip")} · Proves: ${Object.keys(S.solved).length}/6 · Duels guanyats: ${Object.keys(S.fit||{}).length}/6 · Duels perduts: ${Object.values(S.fitLost||{}).reduce((a,b)=>a+b,0)} · Cartells: ${Object.keys(S.cartells).length}/6 · Errors: ${Object.values(S.errors).reduce((a,b)=>a+b,0)} · Fase ${S.phase}${S.done?" · Cas resolt":""}</p>
-    <div class="row"><button class="ghost" id="tSkip">Obrir la Fase 2 sense codi</button><button class="ghost" id="tReset">Reiniciar el dispositiu</button></div></div>`;
-  $("#tSkip").onclick=()=>{ S.vault=true; S.phase=2; S.start=null; S.penalty=0; save(); hud(); tick(); toast("Fase 2 oberta"); };
+    <p class="muted">${esc(S.team||"Sense equip")} · Proves: ${Object.keys(S.solved).length}/6 · Acusació: ${S.acusat==='Arnau'?'correcta':(S.acusat?'errada ('+S.acusat+')':'—')} · Duels guanyats: ${Object.keys(S.fit||{}).length}/6 · Duels perduts: ${Object.values(S.fitLost||{}).reduce((a,b)=>a+b,0)} · Cartells: ${Object.keys(S.cartells).length}/6 · Errors: ${Object.values(S.errors).reduce((a,b)=>a+b,0)} · Fase ${S.phase}${S.done?" · Cas resolt":""}</p>
+    <div class="row"><button class="ghost" id="tSkip">Obrir la caixa forta sense codi</button><button class="ghost" id="tReset">Reiniciar el dispositiu</button></div></div>`;
+  $("#tSkip").onclick=()=>{ S.vault=true; S.phase=2; S.start=null; S.penalty=0; save(); hud(); tick(); toast("Caixa oberta"); renderDials(); };
   $("#tReset").onclick=e=>{ if(!e.target.dataset.c){ e.target.dataset.c=1; e.target.textContent="Segur? Esborra tot el progrés"; return; } try{localStorage.removeItem(LS);}catch(_){ } location.hash="inici"; location.reload(); };
 };
 
