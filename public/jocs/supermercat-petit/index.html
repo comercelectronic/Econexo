@@ -207,7 +207,7 @@ textarea{font:500 14px var(--f-body);color:var(--ink);background:var(--bg);borde
       <p class="lead">A les 08:00 el conserge va veure el <b>professor Raül Valenzuela</b> entrar a la botiga amb una carpeta vermella sota el braç. Feia mala cara. A les 08:15, la senyora de la neteja el va trobar <b>mort al Supermercat petit</b>, estirat entre la caixa i la prestatgeria de les galetes. A la mà encara hi tenia l'esborrany de l'<b>auditoria de marges</b> que havia de presentar demà. Al seu costat, una <b>pistola d'etiquetes</b>… i preus canviats per tota la prestatgeria.</p>
       <p class="lead">Les portes de l'institut estaven tancades: <b>l'assassí encara és aquí dins</b>. Hi ha <b>onze sospitosos</b> i tots juren que no han vist res.</p>
       <p class="lead">I hi ha un <b>testimoni</b>: el <b>professor David Martínez</b> passava per davant de la botiga a l'hora del crim. Ho va veure tot… però està tan espantat que <b>no s'atreveix a declarar</b>. Només parlarà quan li porteu la <b>pista final</b>, la que hi ha dins la caixa forta.</p>
-      <p class="lead">La inspectora us dona <b>60 minuts</b>. Les evidències del professor Valenzuela són repartides per tres aules i les custodien els professors de guàrdia. Cada evidència que resolgueu us donarà un <b>document</b>: registres, declaracions, càmeres, tiquets… Llegiu-los bé.</p>
+      <p class="lead">El <b>fantasma del professor Valenzuela</b> no descansarà fins que es faci justícia: ell mateix dirigeix la investigació i us dona <b>60 minuts</b>. Les evidències del professor Valenzuela són repartides per tres aules i les custodien els professors de guàrdia. Cada evidència que resolgueu us donarà un <b>document</b>: registres, declaracions, càmeres, tiquets… Llegiu-los bé.</p>
       <p class="lead">⚠️ <b>Compte:</b> no tot és important, <b>algú menteix</b> i per les aules hi ha <b>objectes de l'escena</b>: alguns us ajudaran i d'altres us faran perdre el temps. Apunteu-ho tot a la llibreta del detectiu i decidiu vosaltres qui té coartada. L'app no us dirà qui és innocent. Si se us acaba el temps, l'assassí s'escaparà.</p>
     </div>
     <div class="panel stack">
@@ -361,7 +361,7 @@ const SOSP=[
   {n:"Berta",q:"Feia un tràmit a secretaria."},
   {n:"Ivan",q:"Descarregava el camió del proveïdor."}];
 const DOCS={
-  ean:{t:"Document 1 · Registre del TPV i llistes",h:`<p>Ara que el TPV llegeix el codi, la inspectora ha pogut imprimir el registre de la caixa:</p>
+  ean:{t:"Document 1 · Registre del TPV i llistes",h:`<p>Ara que el TPV llegeix el codi, el fantasma del professor Valenzuela ha pogut imprimir el registre de la caixa:</p>
 <table class="log"><tr><td>07:58</td><td>Obertura de caixa · usuari RVALENZUELA</td></tr><tr><td>08:02</td><td>Tiquet 0147 · usuari GUIM · 2 caixes de detergent · efectiu · <b>ANUL·LAT a les 08:03</b></td></tr><tr><td>08:09</td><td>Tiquet 0148 · usuari RVALENZUELA · galetes 1,85 €</td></tr><tr><td>08:15</td><td>Caixa oberta, sense moviments</td></tr></table>
 <p><b>Llista de la sala d'estudis</b> (signada per la professora de guàrdia): Valentina · entrada 08:05 · sortida 08:30.</p>
 <p><b>Biblioteca:</b> la Ingrid va retornar «El nom de la rosa» a les 07:52.</p>
@@ -382,8 +382,8 @@ const DOCS={
 <p><b>Cambrer:</b> «La Ingrid i la Júlia van estar a la barra fins que va sonar el timbre de les 08:20. Parlaven baixet i reien.»</p>
 <p><b>Albarà del proveïdor:</b> entrega al moll de càrrega · signat per l'Ivan a les 08:12.</p>
 <p><b>Transportista:</b> «L'Ivan em va ajudar a descarregar de 08:05 a 08:18. No es va separar del camió ni un moment.»</p>
-<p><b>Nota de la inspectora:</b> el moll de càrrega és just darrere del magatzem.</p>`},
-  trams:{t:"Document 6 · Informe de la inspectora",h:`<p>La <b>pistola d'etiquetes</b> guarda les últimes etiquetes impreses:</p>
+<p><b>Nota del fantasma:</b> el moll de càrrega és just darrere del magatzem.</p>`},
+  trams:{t:"Document 6 · Informe del fantasma",h:`<p>La <b>pistola d'etiquetes</b> guarda les últimes etiquetes impreses:</p>
 <table class="log"><tr><td>08:11</td><td>Detergent · 2,90 €</td></tr><tr><td>08:11</td><td>Oli · 3,10 €</td></tr></table>
 <p>La pistola es guarda al magatzem. Del magatzem només n'hi ha <b>dues claus</b>: la del professor Valenzuela i la de l'alumne en pràctiques.</p>
 <p>A la carpeta vermella del professor hi havia una nota: «Auditoria: falten 3 caixes de detergent. Algú les ven en efectiu.»</p>
@@ -543,7 +543,7 @@ function vaultDigits(){ return D.pairs.map(p=>p.every(id=>S.solved[id]) ? D.vaul
 function renderVaultOpen(){ const box=$("#vaultOpen"); if(!box) return; box.hidden=!S.vault; $("#vaultForm").hidden=!!S.vault; if(!S.vault) return;
   const res = S.acusat ? (S.acusat===CULPABLE
       ? `<div class="closed"><span class="stamp">Cas tancat</span><p>${esc(D.solvedText)}</p><p><b>El fantasma del professor Valenzuela ja pot descansar.</b></p></div>`
-      : `<p class="err">Acusació falsa! ${esc(S.acusat)} pot demostrar on era a l'hora del crim. +1 minut.</p>${(S.wrong||0)>=2?`<p class="hint">Pista de la inspectora: el professor encara era viu a les 08:09 i a les 08:15 ja era mort. Qui no té ningú ni res que confirmi on era en aquests minuts?</p>`:""}`) : "";
+      : `<p class="err">Acusació falsa! ${esc(S.acusat)} pot demostrar on era a l'hora del crim. +1 minut.</p>${(S.wrong||0)>=2?`<p class="hint">Pista del fantasma: «A les 08:09 encara era viu i a les 08:15 ja era mort. Qui no té ningú ni res que confirmi on era en aquests minuts?»</p>`:""}`) : "";
   box.innerHTML=`<div class="solved stack"><h3>📂 Caixa forta oberta: l'expedient complet</h3><p class="muted" style="font-size:14px">Repasseu els sis documents, els objectes de les aules i la vostra llibreta. Una sola persona no pot demostrar on era a l'hora del crim.</p>${Object.keys(DOCS).map(k=>`<details class="doc"><summary>📄 ${DOCS[k].t}</summary>${DOCS[k].h}</details>`).join("")}
     <div class="final"><p class="evk">🔑 La pista final</p><p>Al fons de la caixa forta hi ha una <b>fotografia de la càmera del passadís</b>, de les 08:12: una mà que tanca la porta del magatzem. Al canell, una <b>cinta verda</b>. La imatge està massa borrosa per veure-hi res més.</p></div>
     ${!S.testimoni ? `<div class="witnessbox"><p class="evk">🫣 El testimoni</p><p>El professor <b>David Martínez</b> ho va veure tot. Aneu a buscar-lo, ensenyeu-li la pista final i demaneu-li que declari. Si s'hi atreveix, ell mateix escriurà el seu codi aquí.</p>
